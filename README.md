@@ -37,3 +37,22 @@ Legacy data-loading tools often bundle end-of-life runtimes (like legacy PHP) th
 2. Verify the SHA-256 checksum against the published hash:
    ```powershell
    Get-FileHash .\gridrunner.exe -Algorithm SHA256
+3. Run the executable directly (portable mode — no installer or admin elevation needed).
+4. Import an existing .dld file or build a new load sheet, and run your test batch (up to 25 rows in Community Edition).
+
+---
+
+## Security & Compliance Posture
+    
+Outbound Network Traffic: None (zero telemetry, offline/air-gap ready)
+External Runtime Dependencies: None (statically compiled Go binary)
+Admin Rights Required: No
+Checksums: Published per release on ironworkscyber.com/gridrunner
+
+---
+
+## Feedback & Bug Reports
+
+Running Oracle EBS 12.1/12.2, SAP GUI, or web-form loads? Open an Issue in this repository for .dld import edge cases, UI timing quirks, or feature requests.
+
+For commercial licensing, multi-seat inquiries, or documentation packets, visit [https://ironworkscyber.com](https://ironworkscyber.com).
