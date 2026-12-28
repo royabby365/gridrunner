@@ -45,8 +45,11 @@ Legacy data-loading tools often bundle end-of-life runtimes (like legacy PHP) th
 ## Security & Compliance Posture
     
 Outbound Network Traffic: None (zero telemetry, offline/air-gap ready)
+
 External Runtime Dependencies: None (statically compiled Go binary)
+
 Admin Rights Required: No
+
 Checksums: Published per release on ironworkscyber.com/gridrunner
 
 ---
