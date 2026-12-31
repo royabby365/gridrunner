@@ -14,8 +14,8 @@ Legacy data-loading tools often bundle end-of-life runtimes (like legacy PHP) th
 
 * **No bundled runtimes:** Zero PHP, zero Python, and no external framework dependencies.
 * **Zero telemetry / air-gap friendly:** No outbound network calls, no background services, and portable execution (no admin rights required).
-* **Drop-in `.dld` compatibility:** Import your existing DataLoad `.dld` macro sheets natively without rebuilding templates from scratch.
-* **Verifiable builds:** SHA-256 checksums published with every release *(Authenticode code signing under the LLC is in progress)*.
+* **Text `.dld` compatibility:** Import existing plain-text, tab-delimited DataLoad macro sheets without rebuilding templates from scratch. Legacy binary `.dld` workbooks must be converted first.
+* **Release verification:** SHA-256 checksums are published for the Community v1.1.0 downloads. Its Windows installer contains an Authenticode signature and timestamp; the standalone Windows binary is unsigned. Review the [verification instructions](https://ironworkscyber.com/gridrunner/docs/#verification) for each exact artifact.
 
 ---
 
@@ -23,11 +23,13 @@ Legacy data-loading tools often bundle end-of-life runtimes (like legacy PHP) th
 
 | Edition | Price | Details |
 | :--- | :--- | :--- |
-| **Community** | **Free** | Full Standard feature set, capped at **25 rows** per load. Built for compatibility testing and security reviews. |
-| **Standard** | **$349 / user / year** | Unlimited rows, 12-month term. |
-| **Ultimate** | **$599 / user / year** | Unlimited rows, full feature suite, 12-month term. |
+| **Community** | **Free** | Simulator dry-run and CSV/TSV/plain-text DLD/JSON workflows, capped at **25 rows** per load. Built for compatibility testing and security reviews. |
+| **Standard** | **$349 / user / year** | Adds live desktop input on supported backends, XLSX import/export, and a 10,000-row safety cap. |
+| **Ultimate** | **$499 / user / year** | Everything in Standard, plus Windows UI Automation and automated verification retries. |
 
 *Download and licensing:* [https://ironworkscyber.com/gridrunner](https://ironworkscyber.com/gridrunner)
+
+**Check before migrating:** The [free DLD Compatibility Checker](https://ironworkscyber.com/dld-checker/) statically inspects plain-text, tab-delimited `.dld` files (up to 10 MiB) locally in your browser—no upload or account required. Results cover GridRunner parsing, safety limits, and edition requirements; they do not verify target-application behavior, screen layout, permissions, or timing.
 
 ---
 
@@ -37,8 +39,9 @@ Legacy data-loading tools often bundle end-of-life runtimes (like legacy PHP) th
 2. Verify the SHA-256 checksum against the published hash:
    ```powershell
    Get-FileHash .\gridrunner.exe -Algorithm SHA256
+   ```
 3. Run the executable directly (portable mode — no installer or admin elevation needed).
-4. Import an existing .dld file or build a new load sheet, and run your test batch (up to 25 rows in Community Edition).
+4. Import an existing text `.dld` file or build a new load sheet, and simulate your test batch (up to 25 rows in Community Edition).
 
 ---
 
